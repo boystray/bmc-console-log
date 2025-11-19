@@ -1,0 +1,1008 @@
+    BP
+
+
+U-Boot 2019.04 (Jul 31 2021 - 11:52:49 -0700)
+
+SOC: AST2600-A1 
+RST: Power On !
+SPI: 3/4 byte mode auto detection 
+eSPI Mode: SIO:Enable : SuperIO-4e
+Eth: MAC0: RMII/NCSI, MAC1: RMII/NCSI, MAC2: RMII/NCSI, MAC3: RMII/NCSI
+Model: Aspeed BMC
+DRAM:  448 MiB
+COM: Enable port1 and port2, disable port3 and port4
+MMC:   
+Loading Environment from SPI Flash... SF: Detected mx66l51235l with page size 256 Bytes, erase size 64 KiB, total 64 MiB
+OK
+In:    serial@1e784000
+Out:   serial@1e784000
+Err:   serial@1e784000
+Model: Aspeed BMC
+Net:   eth0: ftgmac@1e660000Invalid PHY interface '<NULL>'
+, eth-1: ftgmac@1e670000
+PWM1: Enable fan0 and fan1
+Hit any key to stop autoboot:  2  1  0 
+## Loading kernel from FIT Image at 21d00000 ...
+   Using 'conf@aspeed-ast2600a1-evb.dtb' configuration
+   Trying 'optee@1' kernel subimage
+     Description:  OP-TEE kernel
+     Type:         Kernel Image
+     Compression:  uncompressed
+     Data Start:   0x2208d88c
+     Data Size:    362628 Bytes = 354.1 KiB
+     Architecture: ARM
+     OS:           Linux
+     Load Address: 0x9dffffe4
+     Entry Point:  0x9e000000
+     Hash algo:    sha256
+     Hash value:   526858867880716b8270cda204a68ad34d565f12cb14bb6c695ace235d271127
+   Verifying Hash Integrity ... sha256+ OK
+## Loading fdt from FIT Image at 21d00000 ...
+   Using 'conf@aspeed-ast2600a1-evb.dtb' configuration
+   Trying 'fdt@aspeed-ast2600a1-evb.dtb' fdt subimage
+     Description:  Flattened Device Tree blob
+     Type:         Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x22020970
+     Data Size:    52612 Bytes = 51.4 KiB
+     Architecture: ARM
+     Hash algo:    sha256
+     Hash value:   289a998da3a56028e5c5a55765b5cdcc05db32613e7537758947ce2df8ed9006
+   Verifying Hash Integrity ... sha256+ OK
+   Booting using the fdt blob at 0x22020970
+## Loading loadables from FIT Image at 21d00000 ...
+   Trying 'kernel@1' loadables subimage
+     Description:  Linux kernel
+     Type:         Kernel Image
+     Compression:  uncompressed
+     Data Start:   0x21d000d0
+     Data Size:    3278728 Bytes = 3.1 MiB
+     Architecture: ARM
+     OS:           Linux
+     Load Address: 0x80001000
+     Entry Point:  0x80001000
+     Hash algo:    sha256
+     Hash value:   0dc7c8dc6c84f59093738ace12b8c1fd705b00ea165a200ec435a0b973dac822
+   Verifying Hash Integrity ... sha256+ OK
+   Loading loadables from 0x21d000d0 to 0x80001000
+## Loading loadables from FIT Image at 21d00000 ...
+   Trying 'sigtable@1' loadables subimage
+     Description:  signature table
+     Type:         Firmware
+     Compression:  uncompressed
+     Data Start:   0x2202d7b8
+     Data Size:    393216 Bytes = 384 KiB
+     Architecture: ARM
+     OS:           Unknown OS
+     Load Address: 0x9d000000
+     Hash algo:    sha256
+     Hash value:   977f0b2e51d7dcfec669be676dd927fdc6d9e452a189bd729fb48988d0d164de
+   Verifying Hash Integrity ... sha256+ OK
+   Loading loadables from 0x2202d7b8 to 0x9d000000
+   Loading Kernel Image ... OK
+   Loading Device Tree to 8fff0000, end 8ffffd83 ... OK
+
+Starting kernel ...
+
+    I/OPTEE: 
+    I/OPTEE: SMCI OPTEE  ver:0000.00.25 Feb  1 2021   10:10:41 
+    I/OPTEE: teecore Initialized
+    I/OPTEE: Primary CPU switching to normal world boot
+    D/OPTEE:CPU 0 thread 0 SMCI_Log:73 [19700101000027][0][0x00][0x00]: TEE FW Start (0000.00.25)
+    I/OPTEE: [TEE] signtable BuildDate: 20210731122614
+    I/OPTEE: tz_protect_mem start 
+    I/OPTEE: tz protect mem successd 
+    I/OPTEE: Tee jump to to Linux entry 0x80001000
+    I/OPTEE: Secondary CPU Switching to normal world boot
+[    0.000000] Booting Linux on physical CPU 0xf00
+[    0.000000] Linux version 5.1.3-2965b36-dirty-17921c0 (root@fc31) (gcc version 9.2.0 (GCC)) #1 SMP Sat Jul 31 11:49:46 PDT 2021
+[    0.000000] CPU: ARMv7 Processor [410fc075] revision 5 (ARMv7), cr=10c5387d
+[    0.000000] CPU: div instructions available: patching division code
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+[    0.000000] OF: fdt: Machine model: AST2600 A1 EVB
+[    0.000000] Memory policy: Data cache writealloc
+[    0.000000] Reserved memory: created DMA memory pool at 0x9be00000, size 2 MiB
+[    0.000000] OF: reserved mem: initialized node ssp_memory, compatible id shared-dma-pool
+[    0.000000] Reserved memory: created DMA memory pool at 0x97000000, size 64 MiB
+[    0.000000] OF: reserved mem: initialized node video, compatible id shared-dma-pool
+[    0.000000] Reserved memory: created CMA memory pool at 0x96000000, size 16 MiB
+[    0.000000] OF: reserved mem: initialized node framebuffer, compatible id shared-dma-pool
+[    0.000000] cma: Reserved 16 MiB at 0x95000000
+[    0.000000] random: get_random_bytes called from start_kernel+0x8c/0x4e4 with crng_init=0
+[    0.000000] percpu: Embedded 16 pages/cpu s34700 r8192 d22644 u65536
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 96900
+[    0.000000] Kernel command line: console=ttyS4,115200n8 root=/dev/mtdblock1 rootfstype=squashfs rw
+[    0.000000] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes)
+[    0.000000] Memory: 343564K/391168K available (7168K kernel code, 476K rwdata, 1796K rodata, 1024K init, 222K bss, 14836K reserved, 32768K cma-reserved, 0K highmem)
+[    0.000000] ftrace: allocating 24403 entries in 48 pages
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] scu-irq controller registered, irq 17
+[    0.000000] scu-irq controller registered, irq 18
+[    0.000000] arch_timer: cp15 timer(s) running at 1200.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x114c1bbbeec, max_idle_ns: 440795229572 ns
+[    0.000006] sched_clock: 56 bits at 1200MHz, resolution 0ns, wraps every 2199023255551ns
+[    0.000015] Switching to timer-based delay loop, resolution 0ns
+[    0.001393] Calibrating delay loop (skipped), value calculated using timer frequency.. 2400.00 BogoMIPS (lpj=12000000)
+[    0.001409] pid_max: default: 32768 minimum: 301
+[    0.001602] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.001612] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.002230] CPU: Testing write buffer coherency: ok
+[    0.003265] Setting up static identity map for 0x80100000 - 0x80100078
+[    0.003372] rcu: Hierarchical SRCU implementation.
+[    0.005233] smp: Bringing up secondary CPUs ...
+[    0.011832] smp: Brought up 1 node, 2 CPUs
+[    0.011846] SMP: Total of 2 processors activated (4800.00 BogoMIPS).
+[    0.011851] CPU: All CPU(s) started in SVC mode.
+[    0.012690] devtmpfs: initialized
+[    0.022782] VFP support v0.3: implementor 41 architecture 2 part 30 variant 7 rev 5
+[    0.023012] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.023038] futex hash table entries: 512 (order: 3, 32768 bytes)
+[    0.024268] pinctrl core: initialized pinctrl subsystem
+[    0.024893] NET: Registered protocol family 16
+[    0.025996] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.027279] hw-breakpoint: found 5 (+1 reserved) breakpoint and 4 watchpoint registers.
+[    0.027293] hw-breakpoint: maximum watchpoint size is 8 bytes.
+[    0.039589] parent_clk_frequency 100000000 
+[    0.039602] base_clk 100000000 
+[    0.039607] target clk : 1000000 
+[    0.039616] base clk [0] : 1000000 
+[    0.039662] target clk : 4000000 
+[    0.039669] base clk [1] : 4000000 
+[    0.039684] target clk : 10000000 
+[    0.039689] base clk [2] : 10000000 
+[    0.039710] target clk : 35000000 
+[    0.039716] base clk [3] : 33333333 
+[    0.039733] i2c global registered 
+[    0.053332] usbcore: registered new interface driver usbfs
+[    0.053401] usbcore: registered new interface driver hub
+[    0.053480] usbcore: registered new device driver usb
+[    0.053567] EDAC MC: Ver: 3.0.0
+[    0.054420] tee_init:  static register major number 
+[    0.056331] clocksource: Switched to clocksource arch_sys_counter
+[    0.099215] NET: Registered protocol family 2
+[    0.099730] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 6144 bytes)
+[    0.099754] TCP established hash table entries: 4096 (order: 2, 16384 bytes)
+[    0.099789] TCP bind hash table entries: 4096 (order: 3, 32768 bytes)
+[    0.099841] TCP: Hash tables configured (established 4096 bind 4096)
+[    0.099922] UDP hash table entries: 256 (order: 1, 8192 bytes)
+[    0.099951] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes)
+[    0.100126] NET: Registered protocol family 1
+[    0.100820] RPC: Registered named UNIX socket transport module.
+[    0.100835] RPC: Registered udp transport module.
+[    0.100840] RPC: Registered tcp transport module.
+[    0.100845] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.102529] Initialise system trusted keyrings
+[    0.103154] workingset: timestamp_bits=30 max_order=17 bucket_order=0
+[    0.103527] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.104295] jffs2: version 2.2. (NAND) 漏 2001-2006 Red Hat, Inc.
+[    0.104440] romfs: ROMFS MTD (C) 2007 Red Hat, Inc.
+[    0.104465] fuse init (API version 7.29)
+[    0.114337] NET: Registered protocol family 38
+[    0.114848] Key type asymmetric registered
+[    0.114860] Asymmetric key parser 'x509' registered
+[    0.114937] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 247)
+[    0.116787] aspeed-kcs-bmc: channel=1 addr=0xca4 idr=0x24 odr=0x30 str=0x3c
+[    0.117157] aspeed-kcs-bmc: channel=3 addr=0xca2 idr=0x2c odr=0x38 str=0x44
+[    0.129075] aspeed_hid: driver successfully loaded.
+[    0.129938] Serial: 8250/16550 driver, 6 ports, IRQ sharing enabled
+[    0.132345] printk: console [ttyS4] disabled
+[    0.132414] 1e784000.serial: ttyS4 at MMIO 0x1e784000 (irq = 56, base_baud = 115384) is a 16550A
+[    0.774107] printk: console [ttyS4] enabled
+[    0.779791] 1e78e000.serial: ttyS2 at MMIO 0x1e78e000 (irq = 62, base_baud = 115384) is a 16550A
+[    0.806455] timeriomem_rng 1e6e2524.hwrng: 32bits from 0x(ptrval) @ 1us
+[    0.815009] brd: module loaded
+[    0.824896] loop: module loaded
+[    0.845509] aspeed-smc 1e620000.spi: [dual mode] - Using 25 MHz SPI frequency
+[    0.853572] aspeed-smc 1e620000.spi: mx66l51235f (65536 Kbytes)
+[    0.860199] aspeed-smc 1e620000.spi: CE0 window [ 0x20000000 - 0x24000000 ] 64MB
+[    0.868462] aspeed-smc 1e620000.spi: CE1 window [ 0x24000000 - 0x2c000000 ] 128MB
+[    0.876826] aspeed-smc 1e620000.spi: read control register: [00130400]
+[    0.895581] aspeed-smc 1e620000.spi: No good frequency, using dumb slow
+[    0.903233] 8 fixed-partitions partitions found on MTD device bmc
+[    0.910058] Creating 8 MTD partitions on "bmc":
+[    0.915127] 0x000000000000-0x000000100000 : "u-boot"
+[    0.922062] 0x000000140000-0x000001c00000 : "rofs"
+[    0.928704] 0x000001d00000-0x000002100000 : "kernel"
+[    0.935510] 0x000002100000-0x000002e00000 : "webpage"
+[    0.942522] 0x000002ec0000-0x000004000000 : "rwfs"
+[    0.949155] 0x000000000000-0x000003fc0000 : "all_part"
+[    0.956180] 0x000002e00000-0x000002e20000 : "u-boot-env"
+[    0.963469] 0x000002e20000-0x000002ec0000 : "cdata"
+[    0.970908] libphy: mdio-aspeed: probed
+[    0.988485] libphy: Fixed MDIO Bus: probed
+[    0.994063] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    1.001411] ehci-platform: EHCI generic platform driver
+[    1.007978] i2c /dev entries driver
+[    1.012505] divisor [1024], timing [fff305] 
+[    1.017293] set AC timeing 1ffff305 
+[    1.021871] I2C: i2c-bus [0]: adapter [100 khz] 
+[    1.027560] divisor [1024], timing [fff305] 
+[    1.032329] set AC timeing 1ffff305 
+[    1.037330] I2C: i2c-bus [2]: adapter [100 khz] 
+[    1.042927] divisor [1024], timing [fff305] 
+[    1.047810] set AC timeing 1ffff305 
+[    1.052328] I2C: i2c-bus [3]: adapter [100 khz] 
+[    1.057986] divisor [256], timing [fff303] 
+[    1.062658] set AC timeing 1ffff303 
+[    1.067185] I2C: i2c-bus [4]: adapter [400 khz] 
+[    1.072778] divisor [1024], timing [fff305] 
+[    1.077589] set AC timeing 1ffff305 
+[    1.082083] I2C: i2c-bus [5]: adapter [100 khz] 
+[    1.087729] divisor [1024], timing [fff305] 
+[    1.092498] set AC timeing 1ffff305 
+[    1.097019] I2C: i2c-bus [6]: adapter [100 khz] 
+[    1.102603] divisor [1024], timing [fff305] 
+[    1.106387] random: fast init done
+[    1.107405] set AC timeing 1ffff305 
+[    1.115668] I2C: i2c-bus [7]: adapter [100 khz] 
+[    1.121063] Driver for 1-wire Dallas network protocol.
+[    1.130232] dt: /memory node resources: first page r.start=0x80000000, resource_size=0x1c000000, PAGE_SHIFT macro=0xc
+[    1.142248] EDAC MC0: Giving out device to module aspeed-edac controller MIC: DEV 1e6e0000.sdram (INTERRUPT)
+[    1.154114] usbcore: registered new interface driver usbhid
+[    1.160369] usbhid: USB HID core driver
+[    1.167361] aspeed_adc: cv 396 
+[    1.177362] aspeed_adc: cv 84 
+[    1.181724] optee: probing for conduit method from DT.
+    D/OPTEE:CPU 0   tee_entry_exchange_capabilities:179 Dynamic shared memory is disabled
+[    1.187515] optee: revision 3.8 (14b2ae91)
+[    1.197776] optee: initialized driver
+[    1.207229] peci-aspeed 1e78b000.peci-bus: peci bus 0 registered, irq 61
+[    1.215124] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    1.222262] NET: Registered protocol family 10
+[    1.228172] Segment Routing with IPv6
+[    1.232614] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.239970] NET: Registered protocol family 17
+[    1.245315] 8021q: 802.1Q VLAN Support v1.8
+[    1.250138] Registering SWP/SWPB emulation handler
+[    1.256223] Loading compiled-in X.509 certificates
+[    1.266876] printk: console [netcon0] enabled
+[    1.271744] netconsole: network logging started
+[    1.277054] hctosys: unable to open rtc device (rtc0)
+[    1.287843] VFS: Mounted root (squashfs filesystem) readonly on device 31:1.
+[    1.298792] Freeing unused kernel memory: 1024K
+[    1.341324] Checked W+X mappings: passed, no W+X pages found
+[    1.347689] Run /sbin/init as init process
+[    1.859423] random: crng init done
+Starting version 243+
+populate devices node .............
+[    8.025552] Ethernet Channel Bonding Driver: v3.7.1 (April 27, 2011)
+[    8.032722] MII link monitoring set to 100 ms
+[    8.131560] video_drv: loading out-of-tree module taints kernel.
+[    8.141203] video_drv 1e700000.video: assigned reserved memory node video
+[    8.181904] Reset Video Engine OK
+[    8.196074] Memory Clock = 96
+[    8.199413] Memory Bandwidth = 153
+[    8.706326] video Mode detect failed.
+[    9.912068] ast2600_spinand_init
+[    9.915724] recognize_flash_id
+[    9.919166] [recognize_flash_id] NAND Flash ID:0x21abef00
+[    9.925189] Security IDs is 0x21abef00
+[    9.930225] ast2600_spinand_probe
+[    9.933953] [spinand_ctrl] RefpLL=25  M=143  N=2  P=0  freq=1200
+[    9.940693] [spinand_ctrl] cpuclk: 200 MHz, RefCLK: 25 MHz, AXIDiv: 2, AHBDiv: 3
+[    9.948972] read clk 20 write clk 20 erase clk 20
+[    9.954217] erasesize = 0x00020000
+[    9.958024] spi1nand0 spi1nand0: W25M02GV (262144 Kbytes)
+[    9.966866] Creating 9 MTD partitions on "spi2.0":
+[    9.972229] 0x000000000000-0x000002000000 : "nand_bios1"
+[    9.982519] 0x000002000000-0x000004000000 : "nand_bioses"
+[    9.992732] 0x000004000000-0x000004e00000 : "nand_nv"
+[   10.002741] 0x000005000000-0x000007ec0000 : "nand_bmc1"
+[   10.012962] 0x000008000000-0x00000a000000 : "nand_bios2"
+[   10.023289] 0x00000a000000-0x00000cec0000 : "nand_bmces"
+[   10.033624] 0x00000d000000-0x00000fec0000 : "nand_bmc2"
+[   10.043895] 0x000004e20000-0x000004ec0000 : "nand_cdata"
+[   10.054249] 0x000000000000-0x000010000000 : "all_part_nand"
+[DRIVER] Insert the driver module insmod /bin/module/spinand_ctrl.ko 
+[CHE_DBG_I2C] Create file.
+[CHE_DBG_I2C] Failed to create file.
+=============== Platform Setting ====================
+HWConfig= 1, Board ID= 1b75
+Perpherial Lists:
+Support non-PLX NVMe eject
+======================================================
+vcdata(1)
+CalActiveSha256() ReadFile(/nv/platform.conf) offset=0x00000000 size=26
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000014 size=1060
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000000 size=1
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00004338 size=980
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x0000000d size=1
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000478 size=14372
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000002 size=1
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00003ecc size=44
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000007 size=1
+CalActiveSha256() ReadFile(/nv/FRUBlock) offset=0x00000000 size=4096
+CalActiveSha256() /nv/license_file/1 not exist
+CalActiveSha256() /nv/license_file/2 not exist
+CalActiveSha256() /nv/license_file/3 not exist
+CalActiveSha256() /nv/license_file/4 not exist
+CalActiveSha256() ReadFile(/nv/default/.admin) offset=0x00000000 size=16
+CalActiveSha256() readlink(/nv/default/.lockunique)
+CalActiveSha256() readlink(/nv/default/.useunique)
+CalActiveSha256() /nv/default/shadow not exist
+CalActiveSha256() ReadFile(/nv/bios/bios_bootcfg) offset=0x00000000 size=201
+CalBackupSha256() /cdata/backup_cri/platform.conf
+CalBackupSha256() ReadFile /cdata/backup_cri/platform.conf
+CalBackupSha256() ReadFile /cdata/backup_cri/PSUserModule
+CalBackupSha256() ReadFile /cdata/backup_cri/PSUserModule_cs
+CalBackupSha256() ReadFile /cdata/backup_cri/PSUserExInfo
+CalBackupSha256() ReadFile /cdata/backup_cri/PSUserExInfo_cs
+CalBackupSha256() ReadFile /cdata/backup_cri/PSLanInfo
+CalBackupSha256() ReadFile /cdata/backup_cri/PSLanInfo_cs
+CalBackupSha256() ReadFile /cdata/backup_cri/PSExtLanInfo
+CalBackupSha256() ReadFile /cdata/backup_cri/PSExtLanInfo_cs
+CalBackupSha256() /cdata/backup_cri/FRUBlock
+CalBackupSha256() ReadFile /cdata/backup_cri/FRUBlock
+CalBackupSha256() /cdata/backup_cri/lic_oob not exist
+CalBackupSha256() /cdata/backup_cri/lic_dcms not exist
+CalBackupSha256() /cdata/backup_cri/lic_spm not exist
+CalBackupSha256() /cdata/backup_cri/lic_dcms_svc not exist
+CalBackupSha256() /cdata/backup_cri/def_admin
+CalBackupSha256() ReadFile /cdata/backup_cri/def_admin
+CalBackupSha256() ReadFile /cdata/backup_cri/def_lockunique
+CalBackupSha256() ReadFile /cdata/backup_cri/def_useunique
+CalBackupSha256() /cdata/backup_cri/def_shadow not exist
+CalBackupSha256() /cdata/backup_cri/bios_bootcfg
+CalBackupSha256() ReadFile /cdata/backup_cri/bios_bootcfg
+[VerifyCriticalData] Active file pass, Backup file pass
+[VerifyCriticalData] Pass to verify critical data
+UtilCPLDROT_start() ...
+[FC12][10.910000] data08=0
+PltSPICPLD_checkCOT() Within COT
+UtilCPLDROT_start() MB CPLD Id = 61 2b d0 43
+[FC99][UtilCPLDROT_start] data1A=0
+[FC99] BBM done
+PltSPICPLD_FillBmcBootIdTbl() curr bmcBootId = (0x0000, 0x0000, 0x0000, 0x0000)
+PltSPICPLD_FillBmcBootIdTbl() file bmcBootId = (0x0000, 0x0000, 0xfdfd, 0xfefe)
+getting Boot ID offset in nand_bmces failed
+getting Boot ID offset in nand_bmc1 failed
+locate_BootId bootId = 0xfdfd at offset 0x00130000
+locate_BootId bootId = 0xfefe at offset 0x00130000
+PltSPICPLD_FillBmcBootIdTbl() flash bmcBootId = (0x0000, 0x0000, 0xfdfd, 0xfefe)
+PltSPICPLD_FillBmcBootIdTbl() Update file content
+PltSPICPLD_FillBiosBootIdTbl() curr biosBootId = (0x0000, 0x0000, 0x0000, 0x0000)
+PltSPICPLD_FillBiosBootIdTbl() file biosBootId = (0x0000, 0x0000, 0xfdfd, 0xfefe)
+getting Boot ID offset in nand_bioses failed
+getting Boot ID offset in nand_bios1 failed
+locate_BootId bootId = 0xfdfd at offset 0x01134200
+PltSPICPLD_FillBiosBootIdTbl() flash biosBootId = (0x0000, 0x0000, 0xfdfd, 0xfefe)
+PltSPICPLD_FillBiosBootIdTbl() Update file content
+PltSPICPLD_checkCOT() Within COT
+PltSPICPLD_GetBoardId() boardId = 0x00001b75
+[FC99] latched boardID=1b75
+PltSPICPLD_checkCOT() Within COT
+PltSPICPLD_checkCOT() Within COT
+[FC99] latched UFM_antiRBID_bios=1
+PltSPICPLD_checkCOT() Within COT
+PltSPICPLD_checkCOT() Within COT
+[FC99] latched UFM_antiRBID_bmc=1
+nand_read_area(3, 0x020ff3e0, 400)=400
+PltSPICPLD_checkCOT() Within COT
+PltSPICPLD_checkCOT() Within COT
+PltSPICPLD_WriteCpldKey() Old key code area is not empty
+PltSPICPLD_WriteCpldKey() old key code is the same as the new one
+PltSPICPLD_WriteCpldKey() Old key area is not empty
+PltSPICPLD_WriteCpldKey() Old key is the same as the new one
+PltSPICPLD_WriteCpldKey() Skipped writing new key code and key to CPLD
+==========================
+Writing I2C protection map
+==========================
+PltSPICPLD_checkCOT() Within COT
+PltSPICPLD_GetBoardId() boardId = 0x00001b75
+[FC99] PltSPICPLD_CheckProvisioning() boardId=0x00001b75
+filename /etc/conf/i2cmap.X12DAI_N6
+Cannot open /etc/conf/i2cmap.X12DAI_N6
+UtilCPLDROT_i2cmap fails to initial
+PltSPICPLD_checkCOT() Within COT
+UtilCPLDROT_task_getFirst() fopen(/nv/rotqueue) failed
+[FC99] CotMaintenance +
+No valid RoTTable in nand_bmc1, info=0
+No valid RoTTable in nand_bios1, info=0
+===================
+Send endCOT to CPLD
+===================
+cpldRegs [18,1a,1b]=[02,00,00]
+locate_BootId bootId = 0xfefe at offset 0x00130000
+cpldRegs [18,1a,1b]=[03,00,00]
+[   11.955293] ftgmac100 1e670000.ftgmac eth0: irq 40, mapped at 65c142a9
+[   11.962995] ftgmac100 1e660000.ftgmac: Read MAC address 3c:ec:ef:ef:43:00 from chip
+[   11.986350] Generic PHY 1e650000.mdio-1:00: attached PHY driver [Generic PHY] (mii_bus:phy_addr=1e650000.mdio-1:00, irq=POLL)
+[   12.009861] ftgmac100 1e660000.ftgmac eth1: irq 41, mapped at 2eafcab0
+[DRIVER] Insert the driver module insmod /bin/module/ftgmac.ko BoardID=0x1b75 
+vcdata(0)
+CalActiveSha256() ReadFile(/nv/platform.conf) offset=0x00000000 size=26
+CalActiveSha256() ReadFile(/nv/PSBlock)[   12.189957] i2c-ipmb-slave-mqueue 4-0010: i2c_slave_register: client slave flag not set. You might see address collisions
+ offset=0x000000[   12.202956] i2c i2c-4: new_device: Instantiated device ipmb-slave-mqueue at 0x10
+14 size=1060
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x0[   12.218421] i2c-ipmb-slave-mqueue 5-0010: i2c_slave_register: client slave flag not set. You might see address collisions
+0000000 size=1
+[   12.231248] i2c i2c-5: new_device: Instantiated device ipmb-slave-mqueue at 0x10
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00004338 size=980
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x0000000d size=1
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000478 size=14372
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000002 size=1
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00003ecc size=44
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000007 size=1
+CalActiveSha256() ReadFile(/nv/FRUBlock) offset=0x00000000 size=4096
+CalActiveSha256() /nv/license_file/1 not exist
+CalActiveSha256() /nv/license_file/2 not exist
+CalActiveSha256() /nv/license_file/3 not exist
+CalActiveSha256() /nv/license_file/4 not exist
+CalActiveSha256() ReadFile(/nv/default/.admin) offset=0x00000000 size=16
+CalActiveSha256() readlink(/nv/default/.lockunique)
+CalActiveSha256() readlink(/nv/default/.useunique)
+CalActiveSha256() /nv/default/shadow not exist
+CalActiveSha256() ReadFile(/nv/bios/bios_bootcfg) offset=0x00000000 size=201
+CalBackupSha256() /cdata/backup_cri/platform.conf
+CalBackupSha256() ReadFile /cdata/backup_cri/platform.conf
+CalBackupSha256() ReadFile /cdata/backup_cri/PSUserModule
+CalBackupSha256() ReadFile /cdata/backup_cri/PSUserModule_cs
+CalBackupSha256() ReadFile /cdata/backup_cri/PSUserExInfo
+CalBackupSha256() ReadFile /cdata/backup_cri/PSUserExInfo_cs
+CalBackupSha256() ReadFile /cdata/backup_cri/PSLanInfo
+CalBackupSha256() ReadFile /cdata/backup_cri/PSLanInfo_cs
+CalBackupSha256() ReadFile /cdata/backup_cri/PSExtLanInfo
+CalBackupSha256() ReadFile /cdata/backup_cri/PSExtLanInfo_cs
+CalBackupSha256() /cdata/backup_cri/FRUBlock
+CalBackupSha256() ReadFile /cdata/backup_cri/FRUBlock
+CalBackupSha256() /cdata/backup_cri/lic_oob not exist
+CalBackupSha256() /cdata/backup_cri/lic_dcms not exist
+CalBackupSha256() /cdata/backup_cri/lic_spm not exist
+CalBackupSha256() /cdata/backup_cri/lic_dcms_svc not exist
+CalBackupSha256() /cdata/backup_cri/def_admin
+CalBackupSha256() ReadFile /cdata/backup_cri/def_admin
+CalBackupSha256() ReadFile /cdata/backup_cri/def_lockunique
+CalBackupSha256() ReadFile /cdata/backup_cri/def_useunique
+CalBackupSha256() /cdata/backup_cri/def_shadow not exist
+CalBackupSha256() /cdata/backup_cri/bios_bootcfg
+CalBackupSha256() ReadFile /cdata/backup_cri/bios_bootcfg
+[VerifyCriticalData] Active file pass, Backup file pass
+[VerifyCriticalData] Pass to verify critical data
+IPMBInit Channel Num 0 init as I2C-4
+[MQUEUE] Register MQueue at i2c-4 with slave addr 0x20
+IPMBInit Channel Num 1 init as I2C-5
+[MQUEUE] Register MQueue at i2c-5 with slave addr 0x20
+[GPIOTypeSetup] 0x03A00000
+Configure GPIOE2 E3 as input pin
+[FC12][12.310000] data08=0
+UtilUsbHidGetMouseMode1: No such device or address
+[UtilUsbHidSetMouseMode] Can not get current mouse mode
+UtilUsbHidInit fails to initial
+[UtilSDRCmdsInit] SDR records: 54
+[UtilSDRCmdsInit] Sensor number: 47
+[GPIOTypeSetup] 0x03200000
+[GPIOTypeSetup] 0x03300000
+[GPIOTypeSetup] 0x0C200000
+[GPIOTypeSetup] 0x0C300000
+[OOB][oob_init]:[OOB] Unknown file type (6)
+[OOB][oob_init]:[OOB] Unknown file type (11)
+[OOB][oob_init]:[OOB] Unknown file type (13)
+[OOB][oob_init]:[OOB] Unknown file type (14)
+[OOB][oob_init]:[OOB] Unknown file type (15)
+[loadConfig] unrecognized key HOSTINTERFACE_SERVICE
+[loadConfig] unrecognized key HOSTINTERFACE_IPADDR
+[loadConfig] unrecognized key 254.3.254
+[UtilCPLDCheckMSMILatch] Write GPO0 to 0x12
+DCMI_module initialize .... 
+Create debug files - /tmp/message
+[GetSELTimeFromME] Fail in reading SEL Time from ME
+[GetSELTimeFromME] Retry Get SEL Time from ME.......0
+[GetSELTimeFromME] Retry Get SEL Time from ME.......1
+slavetask_query_cpld is called!
+[UtilCPLDStatusClear] sysfault = 0
+[GetSELTimeFromME] Retry Get SEL Time from ME.......2
+Got Error I2C From ME for Get SEL Time
+[sync_system_time] ME did not response.!
+[GetSELTimeFromME] Fail in reading SEL Time from ME
+[GetSELTimeFromME] Retry Get SEL Time from ME.......0
+[GetSELTimeFromME] Retry Get SEL Time from ME.......1
+[GetSELTimeFromME] Retry Get SEL Time from ME.......2
+Got Error I2C From ME for Get SEL Time
+cp: can't stat '/etc/defaults/login_rules.conf': No such file or directory
+create thread for gpiochip0
+add epollfd (6) for GPIO39(7)
+add epollfd (6) for GPIO37(8)
+add epollfd (6) for GPIO34(9)
+add epollfd (6) for GPIO36(10)
+add epollfd (6) for GPIO187(12)
+gpiochip0, epollfd=6, num_events=5
+PltUART_SetBaudRate [115200] = UART Set SerialMode = 3
+[PltUART_EnableHWSOLCOM2:418] 3fffff
+[PltUART_EnableHWSOLCOM2:424] 3f00ff
+UART no hardware flow control
+PltUART_SetFlowControl [0][   20.632447] aspeed_vhub 1e6a0000.usb-vhub: Initialized virtual hub in USB2 mode
+[   20.886863] g_hid gadget: SMCI HID KM, version: 2018/04/24
+[   20.893013] g_hid gadget: g_hid ready
+ip: SIOCSIFFLAGS: Cannot assign requested address
+[debug] cmd = ip link set eth0 down
+[   21.070723] aspeed_mctp: reset.
+[   21.074696] aspeed_mctp: driver successfully loaded.
+[UtilSetMACAddr Debug] cmd = ip link set eth0 addr 3c:ec:ef:ef:43:00
+[   21.097584] [NCSI] NCSI_CMD 82  
+[   21.101228] [DeSelect_Package] 
+[   21.105347] [NCSI] NCSI_CMD 81  
+[   21.109043] [Select_Package] Found PackageID  0
+[   21.114667] [NCSI] NCSI_CMD 80  
+[   21.118356] [Clear_Initial_State] 
+[   21.122169] [NCSI] ncsi_cfg: 0x0, Discovery NCSI channel 0
+[   21.128362] Found NCSI Network Controller at (0, 0)
+[   21.134542] Major ver: 1
+[   21.137416] Minor ver: 0
+[   21.140253] Update ver: f0
+[   21.143278] Alpha ver: 0
+[   21.146133] [Get_Version_ID] 
+[   21.150187] [NCSI]Channel numbers: 1
+[   21.154213] [Get_Capabilities] 
+[   21.158348] [NCSI] NCSI_CMD 81  
+[   21.161986] [Select_Active_Package] 
+[   21.166000] [Enable_Set_MAC_Address] MAC 3c:ec:ef:ef:43: 0
+[   21.173360] [NCSI] NCSI_CMD 8e  
+[   21.177029] [Enable_Set_MAC_Address] 
+[   21.182209] [NCSI] NCSI_CMD 90  
+[   21.185851] [Enable_Broadcast_Filter] 
+[   21.190093] Disable_Multicast_Filter()+
+[   21.195439] [NCSI] NCSI_CMD 93  
+[   21.199105] [Disable_Multicast_Filter] 
+[   21.203399] Disable_Multicast_Filter()-
+[   21.209777] [NCSI] NCSI_CMD 89  
+[   21.213418] [Set_Link] 
+[   21.217311] [NCSI] NCSI_CMD 8c  
+[   21.220948] [Enable_VLAN] 
+[   21.225415] [Get_Parameters] 
+[   21.229561] [NCSI] NCSI_CMD 87  
+[   21.233197] [Disable_Network_TX 0] 
+[   21.237793] [NCSI] NCSI_CMD 84  
+[   21.241437] [Disable_Channel 0] 
+[   21.245609] [NCSI] NCSI_CMD 83  
+[   21.249296] [Enable_Channel 0] 
+[   21.253389] [NCSI] NCSI_CMD 86  
+[   21.257055] [Enable_Network_TX 0] 
+[   21.261132] 8021q: adding VLAN 0 to HW filter on device eth0
+udhcpc: started, v1.28.4
+killall: dhcp6c: no process killed
+[0]3c - 3c
+[1]ec - ec
+[2]ef - ef
+[3]ef - ef
+[4]43 - 43
+[5]00 - 00
+[LanConfigApply Debug] arpping , cmd = arping -b -c 2 0.0.0.0 -I eth0 >>/dev/null
+udhcpc: sending discover
+arping: can't connect to remote host (0.0.0.0): Invalid argument
+enable IPv4 and IPv6 addressing...
+ip: RTNETLINK answers: No such process
+route: SIOCADDRT: Invalid argument
+route: SIOCADDRT: Invalid argument
+Stunnel certificate verified OK.
+Starting STUNNEL .....
+killall: upnp_dev: no process killed
+UPnP Service Restart...OK
+Initializing UPnP Sdk with
+	ipaddress = eth0 port = 1900 
+Error with UpnpInit -- -121
+Starting VM daemon .....
+open usb0
+open usb1
+open usb2
+get_vm_port(NoForStunnel:63631)
+get_vm_port(NoForStunnel:63631)
+Starting IKVM daemon .....
+Starting sfcb: udhcpc: sending discover
+get_ikvm_port(NoForStunnel:63630)
+[ikvm_srv] Start IKVM server daemon.
+get_ikvm_port(NoForStunnel:63630)
+done.
+/etc/init.d/rcS: /etc/init.d/88service.sh: line 5: /etc/init.d/openwsmand: not found
+After IPMIentry .........
+MsgBufOut.b_rsAddr=20
+MsgBufOut.b_netFnrsLun=c4
+MsgBufOut.b_cmd=70
+MsgBufOut.w_datalength=1
+MsgBufOut.b_data=0x0 
+Verify the host key- /nv/ssh/sshd_host_key. Please wait.
+udhcpc: sending discover
+Starting sshd daemon .....
+Stunnel certificate verified OK.
+Starting STUNNEL .....
+[ ] Clients allowed=500
+[.] stunnel 5.54 on arm-openbmc-linux-gnu platform
+[.] Compiled/running with OpenSSL 1.0.1p 9 Jul 2015
+[.] Threading:PTHREAD Sockets:POLL,IPv6 TLS:ENGINE,FIPS,OCSP,PSK,SNI
+[ ] errno: (*__errno_location ())
+[.] Reading configuration from file /tmp/stunnel.conf
+[.] UTF-8 byte order mark not detected
+[.] FIPS mode disabled
+[ ] Compression disabled
+[ ] No PRNG seeding was required
+[ ] Initializing service [ikvm]
+[ ] Ciphers: HIGH:!3DES:!aNULL
+[ ] TLS options: 0x03004004 (+0x03004000, -0x00000000)
+[ ] Loading certificate from file: /nv/stunnel.crt
+[ ] Certificate loaded from file: /nv/stunnel.crt
+[ ] Loading private key from file: /nv/stunnel.key
+[:] Insecure file permissions on /nv/stunnel.key
+[ ] Private key loaded from file: /nv/stunnel.key
+[ ] Private key check succeeded
+[ ] DH initialization needed for DHE-DSS-AES256-GCM-SHA384
+[ ] DH initialization
+[ ] Using DH parameters from /nv/stunnel.crt
+[ ] 2048-bit DH parameters loaded
+[ ] ECDH initialization
+[ ] ECDH initialized with curves prime256v1
+[ ] Initializing service [vm]
+[ ] Ciphers: HIGH:!3DES:!aNULL
+[ ] TLS options: 0x03004004 (+0x03004000, -0x00000000)
+[ ] Loading certificate from file: /nv/stunnel.crt
+[ ] Certificate loaded from file: /nv/stunnel.crt
+[ ] Loading private key from file: /nv/stunnel.key
+[:] Insecure file permissions on /nv/stunnel.key
+[ ] Private key loaded from file: /nv/stunnel.key
+[ ] Private key check succeeded
+[ ] DH initialization needed for DHE-DSS-AES256-GCM-SHA384
+[ ] DH initialization
+[ ] Using DH parameters from /nv/stunnel.crt
+[ ] 2048-bit DH parameters loaded
+[ ] ECDH initialization
+[ ] ECDH initialized with curves prime256v1
+[.] Configuration successful
+[ ] Binding service [ikvm]
+[ ] Listening file descriptor created (FD=8)
+[ ] Setting accept socket options (FD=8)
+[ ] Option SO_REUSEADDR set on accept socket
+[.] Binding service [ikvm] to :::5900: Address already in use (98)
+[!] Binding service [ikvm] failed
+[ ] Deallocating section defaults
+[ ] Unbinding service [ikvm]
+[ ] Service [ikvm] closed
+[ ] Deallocating section [ikvm]
+[ ] Unbinding service [vm]
+[ ] Service [vm] closed
+[ ] Deallocating section [vm]
+
+main, 911, /redfish_task_msg_queue3
+udhcpc leasefail
+udhcpc: no lease, forking to background
+bin/index.fcgi
+
+'' is not a valid string for String. String length is too short. The valid range is from 3 to 20 (name : Add boot option label, help : Create the label for the new boot option).
+start Web server .............
+SSL certificate verified OK.
+[   33.773266] using random self ethernet address
+[   33.778289] using random host ethernet address
+[   33.784034] usb0: HOST MAC b0:3a:f2:b6:05:9f
+[   33.788995] usb0: MAC be:b5:71:8c:cc:4f
+[   33.793318] using random self ethernet address
+[   33.798289] using random host ethernet address
+[   33.803807] g_ether gadget: Ethernet Gadget, version: Memorial Day 2008
+[   33.811273] g_ether gadget: g_ether ready
+Configuring usb0 IP=169.254.3.254 ...
+Starting udhcpd ...
+HOSTINTERFACE_SERVICE is started.
+getPSFruData 0 failed
+getPSFruData 1 failed
+getPSFruData 2 failed
+getPSFruData 3 failed
+OS_NOT_AVAILABLE [lx_mutex_get]mutex name i2cchnl_mutex_3, sem_id 6000c, shmid 80010, pid 3111
+[IVAN DBG][i2c_chnl_mutex_get][pid 3111:./PSFru] Failed to call os_mutex_get. (return 0x1d)
+Set permissions on /dev/tee*: [CPLDMemTask.c] this isn't habana system
+[SBBTask.c] It doesn't support SBB
+[ExpanderTask.c] It's not Top Loading system
+OK
+Create/set permissions on /tmp/tee: OK
+Starting tee-supplicant: >>> process_commands,204 >>> start processing cmd, msgid: 327690
+tee-supplicant SMCI : ver:1.0.2 Oct 29 2020 14:01:47
+tee-client SMCI : ver:1.0.2 Oct 29 2020 14:01:47
+tee-cktee LIB SMCI  : ver:0.2.0 Oct 29 2020 14:01:47
+OK
+[main] Generate event log
+    D/OPTEE:CPU 1 thread 0 SMCI_Log:73 [19700101000104][1][0x01][0x00]: SMCI_TEE_SERVICE (STS) Start
+    D/OPTEE:CPU 1 thread 0 SMCI_Log:73 [19700101000104][2][0x02][0x00]: Security Functions Start (TAS)
+    D/OPTEE:CPU 1 thread 0 SMCI_Log:73 [19700101000104][3][0x02][0x00]: Security Functions Start (TA0)
+    D/OPTEE:CPU 1 thread 0 SMCI_Log:73 [20210731185929][4][0x02][0x00]: Security Functions Start (TA3)
+[   35.484404] pooh module init.....
+    D/OPTEE:CPU 1   SMCI_Log:73 [20210731185929][5][0x02][0x00]: Security Functions Start (TA4)
+[   35.497770] +++pooh_init  ok 
+    I/OPTEE: ta3_check_PCR(): PCR_status: 8, PCR_check_done: 1, time: 35
+
+
+Please press Enter to activate this console.     D/OPTEE:CPU 1   SMCI_Log:73 [20210731185934][6][0x02][0x00]: Security Functions Start (TA1)
+    D/OPTEE:CPU 1   SMCI_Log:73 [20210731185934][7][0x02][0x00]: Security Functions Start (TA2)
+EventNotifier receives: 1th event:
+    ReceivedLen = 560
+    EventType = ResourceAdded
+    TimeStamp = 2021/07/31 18:59:39
+    Severity = Info
+    Message = ID 0x%1 - %2
+    MessageID = Event.1.0.OpteeInfoEvent
+    MessageArguments = 00,TEE FW Start (0000.00.25)
+    OriginOfCondition = 
+    EventDirAndType = 
+    SensorType = 
+    SensorName = 
+
+EventNotifier receives: 2th event:
+    ReceivedLen = 560
+    EventType = ResourceAdded
+    TimeStamp = 2021/07/31 18:59:40
+    Severity = Info
+    Message = ID 0x%1 - %2
+    MessageID = Event.1.0.OpteeInfoEvent
+    MessageArguments = 01,SMCI_TEE_SERVICE (STS) Start
+    OriginOfCondition = 
+    EventDirAndType = 
+    SensorType = 
+    SensorName = 
+
+EventNotifier receives: 3th event:
+    ReceivedLen = 560
+    EventType = ResourceAdded
+    TimeStamp = 2021/07/31 18:59:41
+    Severity = Info
+    Message = ID 0x%1 - %2
+    MessageID = Event.1.0.OpteeInfoEvent
+    MessageArguments = 02,Security Functions Start (TAS)
+    OriginOfCondition = 
+    EventDirAndType = 
+    SensorType = 
+    SensorName = 
+
+EventNotifier receives: 4th event:
+    ReceivedLen = 560
+    EventType = ResourceAdded
+    TimeStamp = 2021/07/31 18:59:42
+    Severity = Info
+    Message = ID 0x%1 - %2
+    MessageID = Event.1.0.OpteeInfoEvent
+    MessageArguments = 02,Security Functions Start (TA0)
+    OriginOfCondition = 
+    EventDirAndType = 
+    SensorType = 
+    SensorName = 
+
+vcdata(0)
+CalActiveSha256() ReadFile(/nv/platform.conf) offset=0x00000000 size=26
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000014 size=1060
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000000 size=1
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00004338 size=980
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x0000000d size=1
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000478 size=14372
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000002 size=1
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00003ecc size=44
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000007 size=1
+CalActiveSha256() ReadFile(/nv/FRUBlock) offset=0x00000000 size=4096
+CalActiveSha256() /nv/license_file/1 not exist
+CalActiveSha256() /nv/license_file/2 not exist
+CalActiveSha256() /nv/license_file/3 not exist
+CalActiveSha256() /nv/license_file/4 not exist
+CalActiveSha256() ReadFile(/nv/default/.admin) offset=0x00000000 size=16
+CalActiveSha256() readlink(/nv/default/.lockunique)
+CalActiveSha256() readlink(/nv/default/.useunique)
+CalActiveSha256() /nv/default/shadow not exist
+CalActiveSha256() ReadFile(/nv/bios/bios_bootcfg) offset=0x00000000 size=201
+CalBackupSha256() /cdata/backup_cri/platform.conf
+CalBackupSha256() ReadFile /cdata/backup_cri/platform.conf
+CalBackupSha256() ReadFile /cdata/backup_cri/PSUserModule
+CalBackupSha256() ReadFile /cdata/backup_cri/PSUserModule_cs
+CalBackupSha256() ReadFile /cdata/backup_cri/PSUserExInfo
+CalBackupSha256() ReadFile /cdata/backup_cri/PSUserExInfo_cs
+CalBackupSha256() ReadFile /cdata/backup_cri/PSLanInfo
+CalBackupSha256() ReadFile /cdata/backup_cri/PSLanInfo_cs
+CalBackupSha256() ReadFile /cdata/backup_cri/PSExtLanInfo
+CalBackupSha256() ReadFile /cdata/backup_cri/PSExtLanInfo_cs
+CalBackupSha256() /cdata/backup_cri/FRUBlock
+CalBackupSha256() ReadFile /cdata/backup_cri/FRUBlock
+CalBackupSha256() /cdata/backup_cri/lic_oob not exist
+CalBackupSha256() /cdata/backup_cri/lic_dcms not exist
+CalBackupSha256() /cdata/backup_cri/lic_spm not exist
+CalBackupSha256() /cdata/backup_cri/lic_dcms_svc not exist
+CalBackupSha256() /cdata/backup_cri/def_admin
+CalBackupSha256() ReadFile /cdata/backup_cri/def_admin
+CalBackupSha256() ReadFile /cdata/backup_cri/def_lockunique
+CalBackupSha256() ReadFile /cdata/backup_cri/def_useunique
+CalBackupSha256() /cdata/backup_cri/def_shadow not exist
+CalBackupSha256() /cdata/backup_cri/bios_bootcfg
+CalBackupSha256() ReadFile /cdata/backup_cri/bios_bootcfg
+[VerifyCriticalData] Active file pass, Backup file pass
+[VerifyCriticalData] Pass to verify critical data
+[PltActionUponACON] Intrusion Interrupt Enable!!!
+[PltClearACON]ff33
+Clear AC On
+UtilCPLDROT_task_getFirst() fopen(/nv/rotqueue.sts) failed
+EventNotifier receives: 5th event:
+    ReceivedLen = 560
+    EventType = ResourceAdded
+    TimeStamp = 2021/07/31 18:59:43
+    Severity = Info
+    Message = ID 0x%1 - %2
+    MessageID = Event.1.0.OpteeInfoEvent
+    MessageArguments = 02,Security Functions Start (TA3)
+    OriginOfCondition = 
+    EventDirAndType = 
+    SensorType = 
+    SensorName = 
+
+EventNotifier receives: 6th event:
+    ReceivedLen = 560
+    EventType = ResourceAdded
+    TimeStamp = 2021/07/31 18:59:44
+    Severity = Info
+    Message = ID 0x%1 - %2
+    MessageID = Event.1.0.OpteeInfoEvent
+    MessageArguments = 02,Security Functions Start (TA4)
+    OriginOfCondition = 
+    EventDirAndType = 
+    SensorType = 
+    SensorName = 
+
+EventNotifier receives: 7th event:
+    ReceivedLen = 560
+    EventType = ResourceAdded
+    TimeStamp = 2021/07/31 18:59:45
+    Severity = Info
+    Message = ID 0x%1 - %2
+    MessageID = Event.1.0.OpteeInfoEvent
+    MessageArguments = 02,Security Functions Start (TA1)
+    OriginOfCondition = 
+    EventDirAndType = 
+    SensorType = 
+    SensorName = 
+
+EventNotifier receives: 8th event:
+    ReceivedLen = 560
+    EventType = ResourceAdded
+    TimeStamp = 2021/07/31 18:59:46
+    Severity = Info
+    Message = ID 0x%1 - %2
+    MessageID = Event.1.0.OpteeInfoEvent
+    MessageArguments = 02,Security Functions Start (TA2)
+    OriginOfCondition = 
+    EventDirAndType = 
+    SensorType = 
+    SensorName = 
+
+proc_mgr: Adjust the oom score of pid 3158
+========================
+Send BMC_BOOT_OK to CPLD
+========================
+cpldRegs [18,1a,1b]=[03,00,00]
+[FC99] UtilCPLDROT_NVFileRead cmd_bmc=0, cmd_bios=0, biosBootID=0
+[isValidBootID] bootID 0000
+proc_mgr: kmonitor is created (3163)
+proc_mgr: Adjust the oom score of pid 3163
+??&桍?&桍?&?譀k
+[  292.808667] [NCSI] Channel 0  Link Up - time fffffd30
+[  292.814317] [NCSI] Auto Negotiate:OK
+[  292.818386] [NCSI] Link Speed 2
+[  292.821893] Start ncsi channel 0
+Initializing UPnP Sdk with
+	ipaddress = eth0 port = 1900 
+UPnP Initialized
+	ipaddress = 192.168.1.7 mac_adress =  3c:ec:ef:ef:43:00 port = 49152 uuid:00000000-0000-0000-0000-3CECEFEF4300
+Specifying the webserver root directory -- /tmp
+Registering the RootDevice
+	 with desc_doc_url: http://192.168.1.7:49152/ipmi_device_desc.xml
+RootDevice Registered
+Initializing State Table
+ipmi_device/sample_util.c(227): Error finding URLBase in XML Node
+TvDeviceStateTableInit -- Error: Could not find Service: urn:schemas-upnp-org:service:tvcontrol:1
+State Table Initialized
+LAN Status has Changed
+Update uboot env ipaddr = 192.168.1.7
+Update uboot env ethaddr = 3c:ec:ef:ef:43:00
+Update uboot env netmask = 255.255.255.0
+Running SLVTASK_RENEWAESFORCRITDATA
+CalActiveSha256() ReadFile(/nv/platform.conf) offset=0x00000000 size=26
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000014 size=1060
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000000 size=1
+CalActiveSha256() ReadFile([  295.852660] checkBBM flash->bufR[] = 83 ff 03 ff 00 00 00 00
+/nv/PSBlock) offset=0x00004338 size=980
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x0000000d size=1
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000478 size=14372
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000002 size=1
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00003ecc size=44
+CalActiveSha256() ReadFile(/nv/PSBlock) offset=0x00000007 size=1
+CalActiveSha256() ReadFile(/nv/FRUBlock) offset=0x00000000 size=4096
+CalActiveSha256() /nv/license_file/1 not exist
+CalActiveSha256() /nv/license_file/2 not exist
+CalActiveSha256() /nv/license_file/3 not exist
+CalActiveSha256() /nv/license_file/4 not exist
+CalActiveSha256() ReadFile(/nv/default/.admin) offset=0x00000000 size=16
+CalActiveSha256() readlink(/nv/default/.lockunique)
+CalActiveSha256() readlink(/nv/default/.useunique)
+CalActiveSha256() /nv/default/shadow not exist
+CalActiveSha256() ReadFile(/nv/bios/bios_bootcfg) offset=0x00000000 size=201
+aes_encrypt_len = 48, output_len = 275
+CopyCriticalFileToBackup() /nv/platform.conf
+CopyCriticalFileToBackup() /nv/platform.conf
+CopyCriticalFileToBackup() /nv/PSBlock
+CopyCriticalFileToBackup() /nv/PSBlock
+CopyCriticalFileToBackup() /nv/PSBlock
+CopyCriticalFileToBackup() /nv/PSBlock
+CopyCriticalFileToBackup() /nv/PSBlock
+CopyCriticalFileToBackup() /nv/PSBlock
+CopyCriticalFileToBackup() /nv/PSBlock
+CopyCriticalFileToBackup() /nv/PSBlock
+CopyCriticalFileToBackup() /nv/FRUBlock
+CopyCriticalFileToBackup() /nv/FRUBlock
+CopyCriticalFileToBackup() /nv/license_file/1 not exist
+CopyCriticalFileToBackup() /nv/license_file/2 not exist
+CopyCriticalFileToBackup() /nv/license_file/3 not exist
+CopyCriticalFileToBackup() /nv/license_file/4 not exist
+CopyCriticalFileToBackup() /nv/default/.admin
+CopyCriticalFileToBackup() /nv/default/.admin
+CopyCriticalFileToBackup() readlink(/nv/default/.lockunique)
+CopyCriticalFileToBackup() readlink(/nv/default/.useunique)
+CopyCriticalFileToBackup() /nv/default/shadow not exist
+CopyCriticalFileToBackup() /nv/bios/bios_bootcfg
+CopyCriticalFileToBackup() /nv/bios/bios_bootcfg
+Copying cdata to NAND
+PING 192.168.1.1 (192.168.1.1): 56 data bytes
+64 bytes from 192.168.1.1: seq=0 ttl=64 time=0.950 ms
+
+--- 192.168.1.1 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.950/0.950/0.950 ms
+udhcpc: started, v1.28.4
+[0]3c - 3c
+[1]ec - ec
+[2]ef - ef
+[3]ef - ef
+[4]43 - 43
+[5]00 - 00
+udhcpc: sending discover
+enable IPv4 and IPv6 addressing...
+ip: RTNETLINK answers: No such process
+route: SIOCADDRT: Network is unreachable
+route: SIOCADDRT: Invalid argument
+udhcpc: sending select for 192.168.1.7
+udhcpc: lease of 192.168.1.7 obtained, lease time 7200
+Valid IP 192.168.1.7 for this subnet mask 255.255.255.0
+deleting routers
+route: SIOCDELRT: No such process
+adding router.....  192.168.1.1
+Initializing UPnP Sdk with
+	ipaddress = eth0 port = 1900 
+UPnP Service Restart...OK
+UPnP Initialized
+	ipaddress = 192.168.1.7 mac_adress =  3c:ec:ef:ef:43:00 port = 49152 uuid:00000000-0000-0000-0000-3CECEFEF4300
+Specifying the webserver root directory -- /tmp
+Registering the RootDevice
+	 with desc_doc_url: http://192.168.1.7:49152/ipmi_device_desc.xml
+RootDevice Registered
+Initializing State Table
+ipmi_device/sample_util.c(227): Error finding URLBase in XML Node
+TvDeviceStateTableInit -- Error: Could not find Service: urn:schemas-upnp-org:service:tvcontrol:1
+State Table Initialized
+setup route add GW success
+adding dns 172.16.23.131
+route: SIOCADDRT: File exists
+Initializing UPnP Sdk with
+	ipaddress = eth0 port = 1900 
+UPnP service restart in DHCP!
+UPnP Initialized
+	ipaddress = 192.168.1.7 mac_adress =  3c:ec:ef:ef:43:00 port = 49152 uuid:00000000-0000-0000-0000-3CECEFEF4300
+Specifying the webserver root directory -- /tmp
+Registering the RootDevice
+	 with desc_doc_url: http://192.168.1.7:49152/ipmi_device_desc.xml
+RootDevice Registered
+Initializing State Table
+ipmi_device/sample_util.c(227): Error finding URLBase in XML Node
+TvDeviceStateTableInit -- Error: Could not find Service: urn:schemas-upnp-org:service:tvcontrol:1
+State Table Initialized
+PING 192.168.1.1 (192.168.1.1): 56 data bytes
+64 bytes from 192.168.1.1: seq=0 ttl=64 time=0.958 ms
+
+--- 192.168.1.1 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.958/0.958/0.958 ms
+PING 192.168.1.1 (192.168.1.1): 56 data bytes
+64 bytes from 192.168.1.1: seq=0 ttl=64 time=0.987 ms
+
+--- 192.168.1.1 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.987/0.987/0.987 ms
+  
